@@ -938,15 +938,30 @@ not change WebKit prefers-color-scheme — use this command after those."
 (map! :leader
       :desc "Reload xwidget previews" "t x" #'mg/xwidget-webkit-reload-all)
 
-;; fab status (SPC y s opens fab-open-status)
-(load (expand-file-name "~/haskell/free-agent/fab.el"))
-(setq fab-root "~/net")
-(setq fab-executable "free-agent")
-(setq fab-name "runner")
+;; fab ⟜ bus Org conversations and status (SPC y s opens fab-open-status)
+(use-package! fab
+  :load-path "~/other/fab"
+  :demand t
+  :init
+  (setq fab-root "~/coffee/bus")
+  (setq fab-executable "free-agent")
+  (setq fab-name "runner"))
 
 (map! :leader
       :prefix ("y" . "free-agent-bus")
       :desc "live bus status" "s" #'fab-open-status)
+
+
+;; fzf ⟜ fuzzy finder front-end, in a terminal buffer (packages.el)
+;; M-x fzf runs over files in a directory; good for trail perusal in
+;; ~/haskell/transcripts/other. Defaults are fine to start.
+(use-package! fzf)
+
+;; Annotations — retired 3 Nov 2026 (annotation unwind; coffee loom/annotation-unwind.md).
+;; simply-annotate and org-remark are disabled here; the store
+;; (~/.config/emacs/.local/cache/simply-annotations.el) stays on disk as evidence,
+;; and its notes were folded into their cards. The bus is the annotation surface.
+
 
 (use-package! hermes
   :commands (hermes hermes-chat hermes-project-chat hermes-switch-to-chat)
@@ -972,3 +987,9 @@ not change WebKit prefers-color-scheme — use this command after those."
   (advice-add 'hermes-dashboard-transport--remote-token-secret :around
               #'mg/hermes-token-secret))
 
+;; card-safety ⟜ bounded divergent-save prompts + snapshot pairs (buffer-drift
+;; floor + B; ~/coffee/loom/buffer-drift-integration.md, 3 Nov 2026).
+;; Two readers, snapshot pair before any destructive branch, default-refusing
+;; bounded prompts; convention A is present but inert (strategy `prompt').
+;; Probes: 25/25 in a private daemon on this Doom config; live smoke passed.
+(load (expand-file-name "card-safety.el" doom-user-dir) nil t)

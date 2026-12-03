@@ -74,8 +74,11 @@
 (package! haskell-lite
   :recipe (:local-repo "~/other/haskell-lite"))
 
+;; Local tree: upstream Tidal + prog-mode patch (no haskell-mode).
+;; Haskell lib lives in ~/other/Tidal/tidal.env (package-env).
 (package! tidal
-  :recipe (:host github :repo "tonyday567/Tidal" :branch "haskell-ng"))
+  :recipe (:local-repo "~/other/Tidal"
+           :files ("tidal.el")))
 
 ;(package! haskell-lsp
 ;  :recipe (:host github
@@ -98,6 +101,28 @@
 ;; Elisp package from remote GitHub; Node CLI backend via npm (@mariozechner/pi-coding-agent)
 (package! pi-coding-agent
   :recipe (:host github :repo "dnouri/pi-coding-agent"))
+
+;; Live Markdown preview (GitHub CSS + Mermaid + MathJax) via xwidget WebKit
+;; Requires Emacs built with xwidgets. See loom/markdown-xwidget.md
+(package! markdown-xwidget
+  :recipe (:host github
+           :repo "cfclrk/markdown-xwidget"
+           :files (:defaults "resources")))
+
+
+
+;; Fuzzy finder front-end — fzf runs in a terminal buffer, so it works
+;; where eshell pipes cannot (GUI Emacs has no controlling tty).
+;; Runner-requested 2026-10-17 for shared trail filtering.
+;; See buff/emacs.md; binary is Homebrew's fzf.
+(package! fzf
+  :recipe (:host github :repo "emacsmirror/fzf"))
+
+;; Annotation packages ⟜ loom/annotations.md (kimi task via magpie, 2026-11-02)
+;; retired 3 Nov 2026 (annotation unwind; coffee loom/annotation-unwind.md) — packages stay
+;; installed on disk, no longer fronted by config.
+;; (package! simply-annotate)
+;; (package! org-remark)
 
 (package! websocket)
 (package! keymap-popup
