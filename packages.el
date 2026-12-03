@@ -99,4 +99,9 @@
 (package! pi-coding-agent
   :recipe (:host github :repo "dnouri/pi-coding-agent"))
 
-
+(package! websocket)
+(package! keymap-popup
+  :recipe (:host nil :repo "https://git.thanosapollo.org/emacs-keymap-popup"))
+(package! hermes
+  :recipe (:local-repo "~/other/emacs-hermes"
+           :files ("lisp/*.el")))

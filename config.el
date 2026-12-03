@@ -779,8 +779,8 @@ If BIGWORD is non-nil, move by WORDS."
                         :stream t
                         :key #'gptel-api-key-from-auth-source))
 
-  ;; GPG/EPA configuration for .authinfo.gpg
-  (setq epg-pinentry-mode 'loopback)
+  ;; Use pinentry-mac so Keychain can retain genuinely needed GPG passphrases.
+  (setq epg-pinentry-mode nil)
   (setq epg-gpg-program "/opt/homebrew/bin/gpg"))
 
 ;; pi-coding-agent: Emacs frontend for pi
@@ -947,4 +947,28 @@ not change WebKit prefers-color-scheme — use this command after those."
 (map! :leader
       :prefix ("y" . "free-agent-bus")
       :desc "live bus status" "s" #'fab-open-status)
+
+(use-package! hermes
+  :commands (hermes hermes-chat hermes-project-chat hermes-switch-to-chat)
+  :init
+  (setq hermes-dashboard-transport-start-mode 'remote
+        hermes-dashboard-transport-url "http://127.0.0.1:9119")
+  :config
+  (defun mg/hermes-loopback-discovery-p (base-url)
+    "Return non-nil when BASE-URL allows Hermes loopback token discovery."
+    (and (stringp base-url)
+         (condition-case nil
+             (progn (hermes-dashboard-transport--discovery-url base-url) t)
+           (user-error nil))))
+
+  (defun mg/hermes-token-secret (orig base-url &optional token)
+    "Resolve Hermes TOKEN without decrypting .authinfo.gpg on safe loopback."
+    (let ((auth-sources
+           (if (mg/hermes-loopback-discovery-p base-url)
+               (remove "~/.authinfo.gpg" auth-sources)
+             auth-sources)))
+      (funcall orig base-url token)))
+
+  (advice-add 'hermes-dashboard-transport--remote-token-secret :around
+              #'mg/hermes-token-secret))
 
