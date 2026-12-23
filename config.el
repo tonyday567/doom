@@ -779,9 +779,11 @@ If BIGWORD is non-nil, move by WORDS."
                         :stream t
                         :key #'gptel-api-key-from-auth-source))
 
-  ;; Use pinentry-mac so Keychain can retain genuinely needed GPG passphrases.
-  (setq epg-pinentry-mode nil)
-  (setq epg-gpg-program "/opt/homebrew/bin/gpg"))
+  ;; macOS: Homebrew gpg + pinentry-mac so Keychain can retain genuinely needed
+  ;; GPG passphrases. Linux uses the system gpg.
+  (when (eq system-type 'darwin)
+    (setq epg-pinentry-mode nil
+          epg-gpg-program "/opt/homebrew/bin/gpg")))
 
 ;; pi-coding-agent: Emacs frontend for pi
 (use-package! pi-coding-agent
