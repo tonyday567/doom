@@ -318,7 +318,6 @@ If BIGWORD is non-nil, move by WORDS."
    :leader "r l" #'consult-register-load
    :leader "r s" #'consult-register-store
    :leader "r r" #'consult-register
-   :leader "o p" #'pi-coding-agent-resume-session
    [remap jump-to-register] #'consult-register-load)
 
 (use-package orderless
@@ -785,18 +784,7 @@ If BIGWORD is non-nil, move by WORDS."
     (setq epg-pinentry-mode nil
           epg-gpg-program "/opt/homebrew/bin/gpg")))
 
-;; pi-coding-agent: Emacs frontend for pi
-(use-package! pi-coding-agent
-  :init (defalias 'pi 'pi-coding-agent)
-  :config
-  (defun pi-agent--in-input-buffer (cmd)
-    "Run CMD interactively, switching to the pi input buffer first."
-    (lambda () (interactive)
-      (when-let ((buf (pi-coding-agent--get-input-buffer)))
-        (with-current-buffer buf
-          (call-interactively cmd)))))
-  ;; SPC y keymap removed; free-agent-bus now lives on SPC y.
-  )
+;; pi-coding-agent retired 23 Dec 2026 (deprecated; upstream renamed to pilish-*).
 
 ;; Live Markdown + Mermaid preview via xwidget (requires xwidget-internal)
 ;; C-c C-c x is markdown-mode-command-map; also bind Doom localleader SPC m x
@@ -940,19 +928,7 @@ not change WebKit prefers-color-scheme — use this command after those."
 (map! :leader
       :desc "Reload xwidget previews" "t x" #'mg/xwidget-webkit-reload-all)
 
-;; fab ⟜ bus Org conversations and status (SPC y s opens fab-open-status)
-(use-package! fab
-  :load-path "~/other/fab"
-  :demand t
-  :init
-  (setq fab-root "~/coffee/bus")
-  (setq fab-executable "free-agent")
-  (setq fab-name "runner"))
-
-(map! :leader
-      :prefix ("y" . "free-agent-bus")
-      :desc "live bus status" "s" #'fab-open-status)
-
+;; fab retired 23 Dec 2026 (unused; restart fresh later).
 
 ;; fzf ⟜ fuzzy finder front-end, in a terminal buffer (packages.el)
 ;; M-x fzf runs over files in a directory; good for trail perusal in
@@ -965,29 +941,7 @@ not change WebKit prefers-color-scheme — use this command after those."
 ;; and its notes were folded into their cards. The bus is the annotation surface.
 
 
-(use-package! hermes
-  :commands (hermes hermes-chat hermes-project-chat hermes-switch-to-chat)
-  :init
-  (setq hermes-dashboard-transport-start-mode 'remote
-        hermes-dashboard-transport-url "http://127.0.0.1:9119")
-  :config
-  (defun mg/hermes-loopback-discovery-p (base-url)
-    "Return non-nil when BASE-URL allows Hermes loopback token discovery."
-    (and (stringp base-url)
-         (condition-case nil
-             (progn (hermes-dashboard-transport--discovery-url base-url) t)
-           (user-error nil))))
-
-  (defun mg/hermes-token-secret (orig base-url &optional token)
-    "Resolve Hermes TOKEN without decrypting .authinfo.gpg on safe loopback."
-    (let ((auth-sources
-           (if (mg/hermes-loopback-discovery-p base-url)
-               (remove "~/.authinfo.gpg" auth-sources)
-             auth-sources)))
-      (funcall orig base-url token)))
-
-  (advice-add 'hermes-dashboard-transport--remote-token-secret :around
-              #'mg/hermes-token-secret))
+;; emacs-hermes retired 23 Dec 2026 (unused; restart fresh later).
 
 ;; card-safety ⟜ bounded divergent-save prompts + snapshot pairs (buffer-drift
 ;; floor + B; ~/coffee/loom/buffer-drift-integration.md, 3 Nov 2026).

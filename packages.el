@@ -97,10 +97,7 @@
 
 (package! exec-path-from-shell)
 
-;; pi-coding-agent: Emacs Lisp frontend for pi
-;; Elisp package from remote GitHub; Node CLI backend via npm (@mariozechner/pi-coding-agent)
-(package! pi-coding-agent
-  :recipe (:host github :repo "dnouri/pi-coding-agent"))
+;; pi-coding-agent retired 23 Dec 2026 (deprecated; upstream renamed to pilish-*).
 
 ;; Live Markdown preview (GitHub CSS + Mermaid + MathJax) via xwidget WebKit
 ;; Requires Emacs built with xwidgets. See loom/markdown-xwidget.md
@@ -127,6 +124,5 @@
 (package! websocket)
 (package! keymap-popup
   :recipe (:host nil :repo "https://git.thanosapollo.org/emacs-keymap-popup"))
-(package! hermes
-  :recipe (:local-repo "~/other/emacs-hermes"
-           :files ("lisp/*.el")))
+
+;; emacs-hermes retired 23 Dec 2026 (unused; restart fresh later).
